@@ -1,0 +1,43 @@
+class Solution {
+    /**
+     * @param {number[][]} grid
+     * @return {number}
+     */
+    maxAreaOfIsland(grid: number[][]): number {
+        const ROWS = grid.length
+        const COLS = grid[0].length
+
+        const directions = [
+            [1,0],
+            [-1,0],
+            [0,1],
+            [0,-1],
+        ]
+
+        const dfs = (r: number, c:number) => {
+            if(r < 0 || c < 0 || r >= ROWS || c >= COLS || grid[r][c] === 0 || grid[r][c] === -1){
+                return 0
+            }
+
+            grid[r][c] = -1
+
+            let res = 0
+            for(let [rP, cP] of directions){
+                res += dfs(r+rP, c+cP)
+            }
+
+            return res + 1
+        }
+
+        let res = 0
+        for(let r = 0; r < ROWS; r++){
+            for(let c = 0; c < COLS; c++){
+                if(grid[r][c] === 1){
+                    res = Math.max(dfs(r, c), res)
+                }
+            }
+        }
+
+        return res
+    }
+}
