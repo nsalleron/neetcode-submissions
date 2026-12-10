@@ -1,0 +1,29 @@
+class Solution {
+    /**
+     * @param {number} amount
+     * @param {number[]} coins
+     * @return {number}
+     */
+    change(amount: number, coins: number[]): number {
+        const memo = Array.from({length: coins.length}, () => Array.from({length: amount + 1}, () => -1))
+
+        const dfs = (index: number, currentAmount: number) => {
+            if(currentAmount === amount){
+                return 1
+            }
+            if(index === coins.length || currentAmount > amount){
+                return 0
+            }
+
+            if(memo[index][currentAmount] !== -1){
+                return memo[index][currentAmount]
+            }
+
+            let res = dfs(index + 1, currentAmount) + dfs(index, currentAmount + coins[index])
+
+            return memo[index][currentAmount] = res
+        }
+
+        return dfs(0, 0)
+    }
+}
